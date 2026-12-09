@@ -9,7 +9,7 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasAll(['cubiculoNumero', 'nombreEstudiante', 'franjaHoraria', 'motivo'])
         && request.resource.data.keys().hasOnly(['cubiculoNumero', 'nombreEstudiante', 'franjaHoraria', 'motivo'])
         && request.resource.data.cubiculoNumero is string
-        && request.resource.data.cubiculoNumero.size() > 0
+        && request.resource.data.cubiculoNumero in ['Cubículo A-01', 'Cubículo A-02', 'Cubículo B-03', 'Cubículo B-04']
         && request.resource.data.cubiculoNumero.size() <= 100
         && request.resource.data.nombreEstudiante is string
         && request.resource.data.nombreEstudiante.size() > 0
@@ -22,3 +22,4 @@ service cloud.firestore {
     }
   }
 }
+
